@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Architecture — dotcity.</title>
+<meta name="referrer" content="no-referrer">
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="../../index.html">dotcity.</a>
+    <nav class="nav" aria-label="Documents">
+      <a href="readme.html">README</a>
+      <a href="architecture.html">Architecture</a>
+      <a href="roadmap.html">Roadmap</a>
+      <a href="development-metrics.html">Metrics</a>
+      <a class="nav-keep" href="gallery.html">Gallery</a>
+    </nav>
+  </div>
+</header>
+<main class="doc">
+  <div class="wrap">
+    <a class="doc-back" href="../../index.html">← Back to the overview</a>
+    <p class="doc-source">Rendered from <code>ARCHITECTURE.md</code> in this repository.</p>
+    <article class="prose">
+<h1 id="architecture">Architecture</h1>
+<p>This page describes the shape of the system at a level that is safe to publish. It explains what each part is for and how results are checked. It leaves out source code, detailed rules and formulas, search methods, data schemas, endpoints, file paths and security configuration on purpose.</p>
+<h2 id="1-overview">1. Overview</h2>
+<pre><code>   Browser:  Search · Detail · Documents · Calculator · Plans · Guide
+                 │                                    │
+                 ▼                                    ▼
+      Auction service                     Transaction service
+   (listings, documents, uploads)      (public real-transaction data)
+                 │                                    │
+                 ▼                                    ▼
+   Listing and document stores            Transaction store</code></pre>
+<ul><li>The auction and transaction services are kept separate.</li><li>Analysis code reads data <strong>read-only</strong>. Writes go only through dedicated stores.</li></ul>
+<h2 id="2-front-end-modules">2. Front-end modules</h2>
+<div class="table-wrap"><table><thead><tr><th scope="col">Layer</th><th scope="col">Responsibility</th></tr></thead><tbody><tr><td>Views</td><td>Search, listing detail, document summaries, upload, calculator wizard, saved plans, guide</td></tr><tr><td>Models</td><td>Scenario evaluation, tax and fee estimates, recommended bid</td></tr><tr><td>Rights engine</td><td>The staged rights analysis below. It has no network or storage access of its own.</td></tr><tr><td>Stores</td><td>Plan and favorite storage with validation and versioned keys</td></tr></tbody></table></div>
+<p>The models and the rights engine are deterministic: the same input always gives the same output. This makes them easy to test and to re-check independently.</p>
+<h2 id="3-rights-analysis-pipeline">3. Rights analysis pipeline</h2>
+<pre><code> court documents ─▶ 1 Facts ─▶ 2 Judgment ─▶ 3 Small-tenant priority ─▶ Execution cost
+                                                                              │
+             bid price ─────────────────────▶ 4 Distribution ─▶ 5 Buyer burden
+                                                                              │
+                                              6-A Calculator link ◀───────────┘</code></pre>
+<div class="table-wrap"><table><thead><tr><th scope="col">Stage</th><th scope="col">Purpose</th></tr></thead><tbody><tr><td>1. Facts</td><td>Turn registry entries, tenants and claims into one consistent set of facts. Unclear or duplicate rows are flagged, not merged.</td></tr><tr><td>2. Judgment</td><td>Find the candidates for the base right that the sale extinguishes (말소기준권리) and assess tenant opposability (대항력) and priority. Conditional cases stay conditional.</td></tr><tr><td>3. Small-tenant priority</td><td>Apply the statutory small-tenant priority repayment (소액임차인 최우선변제) rules that were in force for the relevant date and region.</td></tr><tr><td>Execution cost</td><td>Estimate the court's execution cost (집행비용) from the listing, or use a figure the user provides.</td></tr><tr><td>4. Distribution</td><td>Simulate the distribution (배당) of the sale proceeds at a given bid price.</td></tr><tr><td>5. Buyer burden</td><td>Split the result into what the buyer may take over (인수), what the sale clears (소멸) and what needs checking.</td></tr><tr><td>6-A. Calculator link</td><td>Use the burden in the bid calculator at each bid price, with the evidence and the open questions.</td></tr></tbody></table></div>
+<p><strong>Implementation status:</strong> stages 1–2 are on the main working branch. Stages 3–5 and 6-A are committed on a development branch and not merged yet; browser-level integration testing of these stages is still in progress. The visual rights panel and the inputs for an expected extra burden and an execution-cost total are planned for stage 6-B.</p>
+<h3 id="design-principles">Design principles</h3>
+<ul><li><strong>Separated stages.</strong> Each stage has its own versioned contract and tests. Integrating a later stage does not change an approved earlier stage.</li><li><strong>Confirmed, conditional or unknown.</strong> Every result says which it is. Conditional results keep their alternatives instead of silently picking one.</li><li><strong>Evidence everywhere.</strong> Every derived value points back to the document or registry entry it came from.</li><li><strong>No silent zero.</strong> When an amount cannot be determined, the calculator holds the result and says why. It does not continue with zero.</li><li><strong>Ranges are labelled.</strong> When the documents only support a range, the screen says that the shown amount is not a confirmed total and that the real burden may differ.</li><li><strong>Open questions are structured.</strong> Anything the documents do not settle becomes a follow-up item with its evidence, the missing facts and the documents to check.</li></ul>
+<h2 id="4-bid-calculator">4. Bid calculator</h2>
+<ul><li><strong>Three scenarios:</strong> expected market price, target sale price and target profit.</li><li><strong>Costs included:</strong> acquisition tax, registration costs, brokerage, loan interest, early-repayment fee, holding costs, unpaid maintenance fees (user input) and the takeover burden from the rights analysis.</li><li><strong>Taxes:</strong> a simplified income tax for one case. Capital-gains tax and comparison taxation are listed as not covered.</li><li><strong>Recommended bid:</strong> suggests a bid that meets the user's target.</li><li>Every result is a simulation based on the user's assumptions, not a guarantee.</li></ul>
+<h2 id="5-transaction-data">5. Transaction data</h2>
+<ul><li>Public real-transaction records are kept by source and property type. Different sources are not merged blindly.</li><li>Partial periods are never shown as complete.</li><li>Address-to-building matching returns <strong>confirmed / candidate / unmatched / conflict</strong> states. Candidate groups are shown for reference only and never mixed into confirmed statistics.</li></ul>
+<h2 id="6-documents-and-uploads">6. Documents and uploads</h2>
+<ul><li>Registry and building-ledger PDFs are processed locally.</li><li>A PDF is attached to a listing only when its identity checks pass. When the checks fail or are unclear, it is held instead of attached.</li><li>An older or undated document cannot replace a newer result.</li></ul>
+<h2 id="7-data-protection-and-safety">7. Data protection and safety</h2>
+<ul><li>Original datasets, operating databases, backups and validation caches are <strong>read-only</strong> during development.</li><li>External collection is opt-in and respects access limits.</li><li>Location data and personal data are not sent to third parties and are not shown in public material.</li><li>Credentials are kept out of version control and out of external backups.</li><li>Backups that leave the local machine are encrypted.</li><li>The portfolio demo runs as a separate copy on synthetic data, without credentials and without outgoing connections.</li></ul>
+<h2 id="8-testing-approach">8. Testing approach</h2>
+<ul><li><strong>Coverage:</strong> unit and contract tests for every stage, plus regression groups for the UI wiring.</li><li><strong>Test data:</strong> mostly synthetic. Some fixtures are de-identified samples derived from real records; they stay in the private repository and are never published. Checks on real cases run only on read-only local copies.</li><li><strong>Mutation testing:</strong> deliberate changes to key policies must make the tests fail.</li><li><strong>Independent cross-verification:</strong> Codex re-checks each stage that Claude implemented, before it is approved and committed. This is a process for finding and reducing errors. It does not guarantee legal correctness.</li><li><strong>Known failures are reported.</strong> The Python suite has known failures and skipped tests (see <a href="development-metrics.html">docs/DEVELOPMENT_METRICS.md</a>).</li></ul>
+<h2 id="9-key-terms-korean-english">9. Key terms (Korean → English)</h2>
+<p>The English terms are working translations for this portfolio. The Korean terms are the official ones.</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Korean</th><th scope="col">English used here</th><th scope="col">Note</th></tr></thead><tbody><tr><td>법원경매</td><td>court auction</td><td>Compulsory sale run by a Korean district court</td></tr><tr><td>사건번호</td><td>case number</td><td>e.g. "2099타경900001" (synthetic)</td></tr><tr><td>물건번호</td><td>item number</td><td>One sale unit within a case</td></tr><tr><td>목록번호</td><td>list number</td><td>One component (land, building, unit) within a sale unit</td></tr><tr><td>매각물건명세서</td><td>sale-condition statement</td><td>Court document listing occupants and rights that survive the sale</td></tr><tr><td>현황조사서</td><td>status survey report</td><td>Court officer's report on occupancy</td></tr><tr><td>감정평가서</td><td>appraisal report</td><td></td></tr><tr><td>등기사항증명서</td><td>registry certificate</td><td>Real-property register extract</td></tr><tr><td>건축물대장</td><td>building ledger</td><td>Building register</td></tr><tr><td>감정평가액 / 최저매각가격</td><td>appraised value / minimum sale price</td><td></td></tr><tr><td>유찰</td><td>failed sale round</td><td>Lowers the minimum sale price for the next round</td></tr><tr><td>말소기준권리</td><td>base right for extinguishment</td><td>Rights registered after it are generally extinguished by the sale</td></tr><tr><td>대항력</td><td>opposability</td><td>A tenant's right to assert the lease against the buyer</td></tr><tr><td>소액임차인 최우선변제</td><td>small-tenant priority repayment</td><td>Statutory priority for small deposits</td></tr><tr><td>배당 / 배당요구종기</td><td>distribution / deadline for distribution claims</td><td></td></tr><tr><td>인수 / 소멸</td><td>takeover (by the buyer) / extinguishment</td><td></td></tr><tr><td>집행비용</td><td>execution cost</td><td>Court costs paid first from the proceeds</td></tr><tr><td>근저당권 / 가압류 / 경매개시결정</td><td>collateral mortgage / provisional attachment / commencement of auction</td><td></td></tr></tbody></table></div>
+    </article>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="copyright">© 2026 Softies Company. All rights reserved.</p>
+  </div>
+</footer>
+</body>
+</html>

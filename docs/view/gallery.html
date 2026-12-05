@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Screenshot gallery — dotcity.</title>
+<meta name="referrer" content="no-referrer">
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="../../index.html">dotcity.</a>
+    <nav class="nav" aria-label="Documents">
+      <a href="readme.html">README</a>
+      <a href="architecture.html">Architecture</a>
+      <a href="roadmap.html">Roadmap</a>
+      <a href="development-metrics.html">Metrics</a>
+      <a class="nav-keep" href="gallery.html">Gallery</a>
+    </nav>
+  </div>
+</header>
+<main class="doc">
+  <div class="wrap">
+    <a class="doc-back" href="../../index.html">← Back to the overview</a>
+    <p class="doc-source">Rendered from <code>docs/GALLERY.md</code> in this repository.</p>
+    <article class="prose">
+<h1 id="screenshot-gallery">Screenshot gallery</h1>
+<p>These screens come from an isolated demo build of the product that runs on <strong>synthetic data only</strong>. Every case number (<code>2099타경…</code>), address (<code>합성특별시 …</code>, "Synthetic City"), court name and amount is made up.</p>
+<ul><li>The product UI is in Korean. Each image has an English description below it.</li><li>The header shows "나도경매 / NADO AUCTION", the product's earlier development name. The dotcity. brand has not been applied to the product UI yet.</li><li>Status labels: <strong>Implemented</strong> = runs in local development and is covered by tests. Nothing here is a deployed service.</li></ul>
+<p><a href="readme.html">← Back to README</a></p>
+<hr>
+<h2 id="1-auction-search">1. Auction search</h2>
+<p><img src="../../screenshots/01-search-results.png" alt="Auction search results" loading="lazy"></p>
+<p><strong>Implemented · synthetic data</strong></p>
+<p>Search court auction listings by region, property type and minimum sale price. Each card is one official sale unit (one case + item number), shown the way the court lists it. Cards show the appraised value, the minimum sale price, the number of failed sale rounds and the sale date. "Rights need separate checking" is shown on every card, because a low price alone says nothing about risk.</p>
+<hr>
+<h2 id="2-sale-condition-statement-summary">2. Sale-condition statement summary</h2>
+<p><img src="../../screenshots/03-sale-statement-summary.png" alt="Sale-condition statement summary" loading="lazy"></p>
+<p><strong>Implemented · synthetic data</strong></p>
+<p>A structured summary of the court's sale-condition statement (매각물건명세서). It shows the rights that the statement says survive the sale, the occupant and tenant table (deposit, move-in date, claim for distribution) and a "needs checking" note when a tenant moved in before the earliest registered right. The screen states clearly what it does <strong>not</strong> decide: whether the buyer must take over a deposit is left open until it is confirmed.</p>
+<hr>
+<h2 id="3-registry-certificate-summary">3. Registry certificate summary</h2>
+<p><img src="../../screenshots/04-registry-summary.png" alt="Registry certificate summary" loading="lazy"></p>
+<p><strong>Implemented · synthetic data</strong></p>
+<p>A summary of the registry certificate (등기사항증명서). Rights are split into those the sale is expected to clear and those that may stay with the buyer. Key facts — current owner (masked), exclusive area, land-right share and the auction-commencement entry — are linked to their entries. The certificate is attached to the listing only after an identity check against the court record.</p>
+<hr>
+<h2 id="4-rights-analysis-in-the-bid-calculator">4. Rights analysis in the bid calculator</h2>
+<p><img src="../../screenshots/05-rights-burden-held.png" alt="Rights analysis in the calculator" loading="lazy"></p>
+<p><strong>Implemented (stage 6-A) · synthetic data</strong></p>
+<p>The calculator uses the rights-analysis result for the amount the buyer may have to take over. When the documents are not enough to fix that amount, the calculator <strong>holds the result instead of using zero</strong>. It lists the sources it used and the facts that are still unconfirmed. The user can also choose another clearly labelled assumption, such as the deposit stated in the documents, or enter their own figure.</p>
+<hr>
+<h2 id="5-profit-simulation">5. Profit simulation</h2>
+<p><img src="../../screenshots/06-profit-target-price.png" alt="Profit simulation" loading="lazy"></p>
+<p><strong>Implemented · synthetic data · simulation based on user assumptions</strong></p>
+<p>Profit for one scenario: here, a bid of 230,000,000 KRW and a target sale price of 258,000,000 KRW that <strong>the user typed in</strong>. The screen adds acquisition costs, holding costs, loan interest and brokerage, then shows the required equity and the estimated profit before and after a simplified tax. These figures are a simulation, not a forecast or a guarantee, and the screen says so.</p>
+<hr>
+<h2 id="6-saved-bid-plans">6. Saved bid plans</h2>
+<p><img src="../../screenshots/07-bid-plans.png" alt="Saved bid plans" loading="lazy"></p>
+<p><strong>Implemented · synthetic data</strong></p>
+<p>One plan per sale unit, stored in the browser. The plan keeps the saved scenario (bid, sale price, holding period, loan, equity, profit) together with the time it was saved. It reminds the user that market data and court records may have changed since then.</p>
+<hr>
+<h2 id="7-beginner-guide">7. Beginner guide</h2>
+<p><img src="../../screenshots/09-auction-guide.png" alt="Beginner guide" loading="lazy"></p>
+<p><strong>Implemented</strong></p>
+<p>The court auction process in plain language, step by step — for example, how to find where the sale takes place and what to check against the official sale notice. It can be read without saving a listing first.</p>
+<hr>
+<h2 id="not-shown-here">Not shown here</h2>
+<ul><li><strong>Map search</strong> is a prototype on synthetic data. See <a href="roadmap.html">ROADMAP.md</a>.</li><li><strong>Real-transaction comparison</strong> and <strong>PDF upload</strong> are implemented but not shown, because the demo build has no synthetic transaction data and does not run the PDF processing.</li></ul>
+    </article>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="copyright">© 2026 Softies Company. All rights reserved.</p>
+  </div>
+</footer>
+</body>
+</html>

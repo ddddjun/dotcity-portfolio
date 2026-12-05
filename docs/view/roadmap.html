@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roadmap — dotcity.</title>
+<meta name="referrer" content="no-referrer">
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="../../index.html">dotcity.</a>
+    <nav class="nav" aria-label="Documents">
+      <a href="readme.html">README</a>
+      <a href="architecture.html">Architecture</a>
+      <a href="roadmap.html">Roadmap</a>
+      <a href="development-metrics.html">Metrics</a>
+      <a class="nav-keep" href="gallery.html">Gallery</a>
+    </nav>
+  </div>
+</header>
+<main class="doc">
+  <div class="wrap">
+    <a class="doc-back" href="../../index.html">← Back to the overview</a>
+    <p class="doc-source">Rendered from <code>ROADMAP.md</code> in this repository.</p>
+    <article class="prose">
+<h1 id="roadmap">Roadmap</h1>
+<p>Status legend: ✅ implemented (local development) · 🔶 partly implemented / prototype · ⬜ planned</p>
+<p>Everything below is pre-launch. "Implemented" means the feature exists in local development and is covered by tests. It does not mean the feature is deployed.</p>
+<h2 id="done">Done</h2>
+<div class="table-wrap"><table><thead><tr><th scope="col">Status</th><th scope="col">Item</th></tr></thead><tbody><tr><td>✅</td><td>Auction listing search and detail, following court sale units and court terminology</td></tr><tr><td>✅</td><td>Sale-condition statement summary, including the occupant table and a case-history view</td></tr><tr><td>✅</td><td>Registry certificate and building-ledger PDF upload (rule-based extraction), with identity checks and newest-document protection</td></tr><tr><td>✅</td><td>Bid calculator with three scenarios, acquisition tax, fees, loan and simplified income tax</td></tr><tr><td>✅</td><td>Recommended bid</td></tr><tr><td>✅</td><td>Nearby real-transaction comparison by exclusive-area band (confirmed vs. candidate matches)</td></tr><tr><td>✅</td><td>Favorites and saved bid plans (local storage + account-store design)</td></tr><tr><td>✅</td><td>Rights analysis stages 1–2: facts and judgment (main working branch)</td></tr><tr><td>✅</td><td>Rights analysis stages 3–5: small-tenant priority, execution cost, distribution, buyer burden (development branch, not merged yet)</td></tr><tr><td>✅</td><td>Stage 6-A: rights analysis feeding the calculator at each bid price, holding instead of using zero when the amount cannot be determined, and structured follow-ups (development branch, not merged yet). The engine already accepts an expected extra burden and an execution-cost total, but there is no screen input for them yet (6-B).</td></tr><tr><td>✅</td><td>Encrypted backup tooling with an exclusion policy for sensitive data</td></tr></tbody></table></div>
+<h2 id="in-progress-prototype">In progress / prototype</h2>
+<div class="table-wrap"><table><thead><tr><th scope="col">Status</th><th scope="col">Item</th></tr></thead><tbody><tr><td>🔶</td><td>Map-based search: prototype on <strong>synthetic data only</strong>, not connected to real listings or real coordinates</td></tr><tr><td>🔶</td><td>Account sign-in and member storage: implemented against a gateway design, not yet verified with live OAuth providers</td></tr><tr><td>🔶</td><td>Nationwide transaction dataset: staged parsing and validation, not yet connected to the service UI</td></tr></tbody></table></div>
+<h2 id="planned">Planned</h2>
+<div class="table-wrap"><table><thead><tr><th scope="col">Status</th><th scope="col">Direction</th></tr></thead><tbody><tr><td>⬜</td><td>Auction analysis: broader analysis and buyer guides</td></tr><tr><td>⬜</td><td>UI/UX: clearer visual analysis views</td></tr><tr><td>⬜</td><td>Map-based discovery with real listings, after the data terms and location-data rules are checked</td></tr><tr><td>⬜</td><td>AI features on top of today's rule-based extraction. AI output is labelled, shown with its source and checked by the rule-based engine. It does not guarantee legal accuracy.</td></tr><tr><td>⬜</td><td>Launch preparation and public launch</td></tr></tbody></table></div>
+<h2 id="open-questions-we-track">Open questions we track</h2>
+<ul><li><strong>Official data:</strong> the terms of use and redistribution rules for each official data source, checked before any public release</li><li><strong>Location data:</strong> rules for showing real locations on a map, checked before the map uses real listings</li><li><strong>Legal review:</strong> the rights-analysis explanations need a review against current statutes and court practice before launch</li></ul>
+<h2 id="long-term-vision">Long-term vision</h2>
+<blockquote><p><strong>Not a current feature.</strong> This describes a long-term vision for how the business could be run. Nothing below is implemented or scheduled.</p></blockquote>
+<p>Beyond building a real estate technology platform, dotcity. aims to explore an AI-native operating model in which a solo founder can scale product development, quality assurance, data operations, and customer support through specialized AI agents, while retaining human oversight and accountability.</p>
+    </article>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="copyright">© 2026 Softies Company. All rights reserved.</p>
+  </div>
+</footer>
+</body>
+</html>

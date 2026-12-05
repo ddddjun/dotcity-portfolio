@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Development metrics — dotcity.</title>
+<meta name="referrer" content="no-referrer">
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="../../index.html">dotcity.</a>
+    <nav class="nav" aria-label="Documents">
+      <a href="readme.html">README</a>
+      <a href="architecture.html">Architecture</a>
+      <a href="roadmap.html">Roadmap</a>
+      <a href="development-metrics.html">Metrics</a>
+      <a class="nav-keep" href="gallery.html">Gallery</a>
+    </nav>
+  </div>
+</header>
+<main class="doc">
+  <div class="wrap">
+    <a class="doc-back" href="../../index.html">← Back to the overview</a>
+    <p class="doc-source">Rendered from <code>docs/DEVELOPMENT_METRICS.md</code> in this repository.</p>
+    <article class="prose">
+<h1 id="development-metrics-and-test-status">Development metrics and test status</h1>
+<p>As of 2026-12-06 (KST). Numbers come from the private repository. Each figure says whether it was measured in a fresh run or taken from the project log.</p>
+<h2 id="timeline">Timeline</h2>
+<div class="table-wrap"><table><thead><tr><th scope="col">Item</th><th scope="col">Value</th><th scope="col">Source</th></tr></thead><tbody><tr><td>First commit</td><td>2026-11-04</td><td>git history</td></tr><tr><td>Latest commit (rights-analysis branch)</td><td>2026-12-06</td><td>git history</td></tr><tr><td>Commits</td><td>161 on the rights-analysis branch, 156 on the main working branch (the branches share history)</td><td>git history</td></tr><tr><td>Development style</td><td>Solo founder. ChatGPT for product planning and design, Claude (Claude Code) for implementation, Codex for independent cross-verification before each approval.</td><td>project log</td></tr></tbody></table></div>
+<h2 id="codebase-size-approximate-private">Codebase size (approximate, private)</h2>
+<div class="table-wrap"><table><thead><tr><th scope="col">Item</th><th scope="col">Value</th></tr></thead><tbody><tr><td>Browser ES modules</td><td>88 modules, ~17,000 lines (rights-analysis branch)</td></tr><tr><td>Python services and data pipeline</td><td>~30,000 lines (main branch)</td></tr><tr><td>Test files</td><td>248 (172 Python, 76 JS) on the rights-analysis branch</td></tr></tbody></table></div>
+<h2 id="tests">Tests</h2>
+<div class="table-wrap"><table><thead><tr><th scope="col">Suite</th><th scope="col">Result</th><th scope="col">When</th><th scope="col">How</th></tr></thead><tbody><tr><td>JS regression (custom runner)</td><td><strong>624 test groups passed, 0 failed</strong></td><td>2026-12-06</td><td>Fresh run during the Stage 6-A work</td></tr><tr><td>Rights-analysis integration suite</td><td>17 groups passed</td><td>2026-12-06</td><td>Fresh run</td></tr><tr><td>Targeted mutation checks (Stage 6-A policy)</td><td>30/30 caught, plus 8/8 for a follow-up refinement</td><td>2026-12-06</td><td>Scratch copies only</td></tr><tr><td>Python unit tests</td><td>3,549 run, 4 known pre-existing failures, 26 skipped</td><td>2026-12-02</td><td><strong>Last recorded run, not re-run for this document</strong></td></tr></tbody></table></div>
+<p>Test data is mostly synthetic. Some fixtures are de-identified samples derived from real records; they stay private. Real-case checks ran only on read-only local copies, and their contents are not published.</p>
+<p>The 4 Python failures are known and pre-date the current work. They are reported here, not hidden. They were not re-checked for this document.</p>
+<h2 id="verification-practices">Verification practices</h2>
+<ul><li><strong>Independent re-verification:</strong> each stage went through a separate review pass (Codex) before approval. This is a process for finding and reducing errors, not a guarantee that none remain.</li><li><strong>Protection checks:</strong> before and after each change, we confirmed that the original data hashes, protected databases and approved stages were unchanged.</li></ul>
+<h2 id="stage-history-rights-analysis">Stage history (rights analysis)</h2>
+<div class="table-wrap"><table><thead><tr><th scope="col">Stage</th><th scope="col">Scope</th><th scope="col">Status</th></tr></thead><tbody><tr><td>1</td><td>Facts and claims normalization</td><td>Approved, committed on the main working branch</td></tr><tr><td>2</td><td>Integrated rights judgment</td><td>Approved, committed on the main working branch</td></tr><tr><td>3</td><td>Small-tenant priority (rules by date and region)</td><td>Approved, committed on the development branch</td></tr><tr><td>4</td><td>Distribution simulation, with execution cost</td><td>Approved, committed on the development branch</td></tr><tr><td>5</td><td>Buyer burden</td><td>Approved, committed on the development branch</td></tr><tr><td>6-A</td><td>Calculator integration, hold-instead-of-zero, follow-ups</td><td>Approved, committed on the development branch on 2026-12-06</td></tr><tr><td>6-B</td><td>Visual rights panel, screen inputs for extra burden and execution-cost total</td><td>Planned</td></tr></tbody></table></div>
+<p>Stages 3 to 6-A are committed on a development branch and have not been merged into the main working branch yet.</p>
+<p><strong>Browser integration status:</strong> stages 3 to 6-A pass their unit and integration test suites. Browser-level integration testing of these stages on the development branch is still in progress.</p>
+    </article>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="copyright">© 2026 Softies Company. All rights reserved.</p>
+  </div>
+</footer>
+</body>
+</html>

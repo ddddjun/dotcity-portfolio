@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>dotcity. — Data-Driven Real Estate Auction Intelligence</title>
+<meta name="description" content="dotcity. is a data-driven real estate auction platform that helps buyers and investors make informed decisions through document analysis, market data, and financial simulations. A product by Softies Company.">
+<link rel="canonical" href="https://dotcity.app/">
+<meta name="referrer" content="no-referrer">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="dotcity. home">dotcity.</a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#features">Features</a>
+      <a href="#screens">Screens</a>
+      <a href="#workflow">How we build</a>
+      <a href="#metrics">Metrics</a>
+      <a href="#roadmap">Roadmap</a>
+      <a class="nav-keep" href="#docs">Docs</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- 1. Hero -->
+<section class="hero" id="top">
+  <div class="wrap">
+    <p class="status">Pre-launch · Product in development</p>
+    <h1>dotcity.</h1>
+    <p class="slogan">Every dot makes the city.</p>
+    <p class="descriptor">Data-Driven Real Estate Auction Intelligence</p>
+    <p class="intro">dotcity. is a data-driven real estate auction platform that helps buyers and investors make informed decisions through document analysis, market data, and financial simulations.</p>
+    <div class="actions">
+      <a class="btn btn-primary" href="#screens">See the product</a>
+      <a class="btn btn-secondary" href="#docs">Read the docs</a>
+    </div>
+    <figure class="hero-shot">
+      <a class="zoom" href="screenshots/05-rights-burden-held.png" data-title="Rights analysis in the bid calculator" data-caption="When the documents can’t fix the amount, the result is held instead of set to zero. Synthetic data.">
+        <div class="frame"><div class="frame-bar" aria-hidden="true"><span></span><span></span><span></span></div>
+          <img src="screenshots/05-rights-burden-held.png" width="1440" height="1000" alt="Bid calculator, rights step: the takeover amount is shown as held, with its sources and the facts that are still unconfirmed.">
+        </div>
+      </a>
+      <figcaption class="synthetic-note"><strong>Synthetic data.</strong> All screens come from a demo build; every case, address and amount is made up. The product UI is in Korean.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- 2. Problem -->
+<section id="problem">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">The problem</p>
+      <h2>A low winning bid can still be a bad deal.</h2>
+      <p class="lead">Korean court auctions can be a good way to buy property, but first-time buyers face three hard problems.</p>
+    </div>
+    <div class="grid grid-3">
+      <article class="card">
+        <span class="num">01</span>
+        <h3>Dense documents</h3>
+        <p>Key facts are spread across the court listing, the sale-condition statement, the registry certificate and the building ledger — each with its own legal terms.</p>
+      </article>
+      <article class="card">
+        <span class="num">02</span>
+        <h3>Hidden costs</h3>
+        <p>Some rights and tenant deposits survive the sale and pass to the buyer. A cheap property can carry an expensive surprise.</p>
+      </article>
+      <article class="card">
+        <span class="num">03</span>
+        <h3>Noisy market data</h3>
+        <p>Matching public transaction records to the same building and unit size is easy to get wrong.</p>
+      </article>
+    </div>
+    <p class="callout">dotcity. guides buyers from <strong>search to bid</strong> — and shows where every number comes from and what is still unknown.</p>
+  </div>
+</section>
+
+<!-- 3. Philosophy -->
+<section id="philosophy">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Product philosophy</p>
+      <h2>With evidence, not guesses.</h2>
+    </div>
+    <ul class="principles">
+      <li><h3>Official information first</h3><p>Court case numbers, item numbers and sale units come before our own labels.</p></li>
+      <li><h3>Unknown ≠ zero</h3><p>Not collected, unconfirmed and truly zero are different states. Missing data is never shown as “0 KRW” or “no risk”.</p></li>
+      <li><h3>Evidence with every number</h3><p>Results carry their source and limits. Our estimates are labelled as ours.</p></li>
+      <li><h3>Independent verification</h3><p>Every analysis stage is re-checked by a separate tool before it is approved.</p></li>
+      <li><h3>No guarantees</h3><p>We don’t promise profit or legal safety.</p></li>
+      <li><h3>Your work is kept</h3><p>Saved plans and inputs are never reset silently.</p></li>
+    </ul>
+  </div>
+</section>
+
+<!-- 4. Core features -->
+<section id="features">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Core features</p>
+      <h2>What the product does today.</h2>
+      <p class="lead">“Implemented” means it runs in our development build and is covered by tests. The product has not launched yet.</p>
+    </div>
+
+    <div class="feature-group">
+      <header><span class="badge badge-done">Implemented</span><h3>Search, documents, calculator and plans</h3></header>
+      <ul class="features">
+        <li><strong>Auction search and detail</strong><span>Listings by region, type and price, organized the way the court sells them.</span></li>
+        <li><strong>Document summaries</strong><span>Sale-condition statement and registry certificate in one structured view.</span></li>
+        <li><strong>PDF upload</strong><span>Registry and building-ledger PDFs attach only when they match the listing.</span></li>
+        <li><strong>Bid calculator</strong><span>Three scenarios with taxes, loan, fees and holding costs, plus a recommended bid.</span></li>
+        <li><strong>Transaction comparison</strong><span>Nearby public transactions by unit size, with confirmed and candidate matches kept apart.</span></li>
+        <li><strong>Saved plans and guide</strong><span>Plans saved per sale unit, and the auction process in plain language.</span></li>
+      </ul>
+    </div>
+
+    <div class="feature-group">
+      <header><span class="badge badge-dev">In development</span><h3>Rights and burden analysis</h3>
+        <p>The analysis engine is built and tested. Integration into the full product is still being tested in the browser.</p></header>
+      <ul class="features">
+        <li><strong>Rights analysis</strong><span>Registry and tenant facts, the base right the sale extinguishes, tenant opposability and priority repayment.</span></li>
+        <li><strong>Buyer burden in the calculator</strong><span>Estimates what the buyer may take over at each bid price. When it can’t be determined, the result is held instead of set to zero.</span></li>
+      </ul>
+    </div>
+
+    <div class="feature-group">
+      <header><span class="badge badge-proto">Prototype</span><h3>Early stage</h3></header>
+      <ul class="features">
+        <li><strong>Map search</strong><span>Synthetic data only — not connected to real listings or locations.</span></li>
+        <li><strong>Nationwide transaction data</strong><span>Parsing and validation in progress, not yet connected to the product.</span></li>
+        <li><strong>Accounts</strong><span>Sign-in and account storage, not yet verified with live sign-in providers.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 5. Screenshots -->
+<section id="screens">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Product screens</p>
+      <h2>Inside the product.</h2>
+      <p class="lead">From our demo build, running on synthetic data. The UI is in Korean. Select an image to enlarge it.</p>
+    </div>
+    <div class="gallery">
+      <figure class="wide">
+        <a class="zoom" href="screenshots/01-search-results.png" data-title="Auction search" data-caption="Each card is one official sale unit, shown the way the court lists it. Synthetic data.">
+          <div class="frame"><div class="frame-bar" aria-hidden="true"><span></span><span></span><span></span></div><img src="screenshots/01-search-results.png" width="1440" height="1000" loading="lazy" alt="Auction search results: cards with appraised value, minimum sale price, failed rounds and sale date."></div>
+        </a>
+        <figcaption><h3>Auction search <span class="badge badge-done">Implemented</span></h3>
+          <p>Each card is one official sale unit, shown the way the court lists it — with a reminder that a low price says nothing about risk.</p></figcaption>
+      </figure>
+      <figure>
+        <a class="zoom" href="screenshots/03-sale-statement-summary.png" data-title="Sale-condition statement" data-caption="Surviving rights, the occupant table and items that need checking. Synthetic data.">
+          <div class="frame"><div class="frame-bar" aria-hidden="true"><span></span><span></span><span></span></div><img src="screenshots/03-sale-statement-summary.png" width="1440" height="1000" loading="lazy" alt="Sale-condition statement summary with the occupant table and a needs-checking note."></div>
+        </a>
+        <figcaption><h3>Sale-condition statement <span class="badge badge-done">Implemented</span></h3>
+          <p>Surviving rights, the occupant table and what still needs checking. Whether the buyer takes over a deposit stays open until it is confirmed.</p></figcaption>
+      </figure>
+      <figure>
+        <a class="zoom" href="screenshots/04-registry-summary.png" data-title="Registry certificate" data-caption="Rights the sale clears vs. rights that may stay with the buyer. Synthetic data.">
+          <div class="frame"><div class="frame-bar" aria-hidden="true"><span></span><span></span><span></span></div><img src="screenshots/04-registry-summary.png" width="1440" height="1000" loading="lazy" alt="Registry certificate summary split into rights cleared by the sale and rights that may remain."></div>
+        </a>
+        <figcaption><h3>Registry certificate <span class="badge badge-done">Implemented</span></h3>
+          <p>Rights the sale clears, set apart from rights that may stay with the buyer. Attached only after an identity check against the court record.</p></figcaption>
+      </figure>
+      <figure>
+        <a class="zoom" href="screenshots/05-rights-burden-held.png" data-title="Rights analysis in the calculator" data-caption="When the documents can’t fix the amount, the result is held instead of set to zero. Synthetic data.">
+          <div class="frame"><div class="frame-bar" aria-hidden="true"><span></span><span></span><span></span></div><img src="screenshots/05-rights-burden-held.png" width="1440" height="1000" loading="lazy" alt="Bid calculator rights step showing the amount held, with evidence and unconfirmed items."></div>
+        </a>
+        <figcaption><h3>Rights analysis <span class="badge badge-dev">In development</span></h3>
+          <p>When the documents can’t fix the amount, the result is held instead of set to zero — with its sources and open questions.</p></figcaption>
+      </figure>
+      <figure>
+        <a class="zoom" href="screenshots/06-profit-target-price.png" data-title="Profit simulation" data-caption="Bid 230,000,000 KRW and target sale price 258,000,000 KRW entered by the user. A simulation, not a forecast. Synthetic data.">
+          <div class="frame"><div class="frame-bar" aria-hidden="true"><span></span><span></span><span></span></div><img src="screenshots/06-profit-target-price.png" width="1440" height="1000" loading="lazy" alt="Profit step: costs, required equity and estimated profit before and after a simplified tax."></div>
+        </a>
+        <figcaption><h3>Profit simulation <span class="badge badge-done">Implemented</span></h3>
+          <p>Costs, equity and profit for the bid and sale price the user enters. A simulation, not a forecast.</p></figcaption>
+      </figure>
+      <figure>
+        <a class="zoom" href="screenshots/07-bid-plans.png" data-title="Saved bid plans" data-caption="One plan per sale unit, saved with its scenario and date. Synthetic data.">
+          <div class="frame"><div class="frame-bar" aria-hidden="true"><span></span><span></span><span></span></div><img src="screenshots/07-bid-plans.png" width="1440" height="1000" loading="lazy" alt="Saved bid plans page with one plan for a synthetic sale unit."></div>
+        </a>
+        <figcaption><h3>Saved bid plans <span class="badge badge-done">Implemented</span></h3>
+          <p>One plan per sale unit, saved with its scenario and date, so the user can pick up where they left off.</p></figcaption>
+      </figure>
+      <figure>
+        <a class="zoom" href="screenshots/09-auction-guide.png" data-title="Beginner guide" data-caption="The court auction process in plain language.">
+          <div class="frame"><div class="frame-bar" aria-hidden="true"><span></span><span></span><span></span></div><img src="screenshots/09-auction-guide.png" width="1440" height="1000" loading="lazy" alt="Beginner guide explaining the auction steps."></div>
+        </a>
+        <figcaption><h3>Beginner guide <span class="badge badge-done">Implemented</span></h3>
+          <p>The court auction process in plain language.</p></figcaption>
+      </figure>
+    </div>
+    <p class="synthetic-note">More detail in the <a href="docs/view/gallery.html">screenshot gallery</a>.</p>
+  </div>
+</section>
+
+<!-- 6. AI workflow -->
+<section id="workflow">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">How we build</p>
+      <h2>One founder, specialized AI tools.</h2>
+      <p class="lead">Each tool has a defined role, and every change is approved by the founder.</p>
+    </div>
+    <ol class="flow">
+      <li><p class="role">Planning and design</p><h3>ChatGPT</h3><p>Product direction, specs and document review.</p></li>
+      <li><p class="role">Implementation</p><h3>Claude <span class="muted small">(Claude Code)</span></h3><p>Code, tests and design notes from approved work orders.</p></li>
+      <li><p class="role">Cross-verification</p><h3>Codex</h3><p>Independent re-check of each stage before approval.</p></li>
+      <li><p class="role">Decisions</p><h3>Founder</h3><p>Sets scope, makes product decisions and approves every change.</p></li>
+    </ol>
+    <p class="callout">The analysis itself is deterministic, rule-based code. AI helps build and verify it, but does not make judgments at run time — and verification reduces errors without guaranteeing legal accuracy.</p>
+  </div>
+</section>
+
+<!-- 7. Metrics -->
+<section id="metrics">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Development metrics</p>
+      <h2>Development at a glance.</h2>
+      <p class="lead">As of December 2026. Full test status, including known failures, is in <a href="docs/view/development-metrics.html">Development metrics</a>.</p>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="value">Nov 2026</div><div class="label">Development started</div><div class="meta">Solo founder</div></div>
+      <div class="stat"><div class="value">161</div><div class="label">Commits</div><div class="meta">In about five weeks</div></div>
+      <div class="stat"><div class="value">248</div><div class="label">Test files</div><div class="meta">172 Python · 76 JavaScript</div></div>
+      <div class="stat"><div class="value">624</div><div class="label">JS test groups passing</div><div class="meta">0 failing · Dec 6</div></div>
+      <div class="stat"><div class="value">3,549</div><div class="label">Python tests</div><div class="meta"><strong>4 known failures</strong> · 26 skipped · last full run Dec 2</div></div>
+      <div class="stat"><div class="value">30 / 30</div><div class="label">Mutation checks caught</div><div class="meta">Key calculator policies · Dec 6</div></div>
+    </div>
+    <h3 class="subhead">How we verify</h3>
+    <ul class="checklist">
+      <li><strong>Versioned contracts</strong> and regression tests for every analysis stage.</li>
+      <li><strong>Independent cross-verification</strong> before each stage is approved.</li>
+      <li><strong>Additional automated checks</strong> on key calculations in tests.</li>
+      <li><strong>Read-only source data</strong> during development, with credentials kept out of the repository.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 8. Roadmap -->
+<section id="roadmap">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Roadmap</p>
+      <h2>Where we are going.</h2>
+    </div>
+    <div class="table-wrap stack">
+      <table>
+        <thead><tr><th scope="col">Direction</th><th scope="col">Today</th><th scope="col">Next</th></tr></thead>
+        <tbody>
+          <tr><td data-label="Direction">Auction analysis</td><td data-label="Today"><span class="badge badge-dev">In development</span> Rights and burden analysis</td><td data-label="Next"><span class="badge badge-plan">Planned</span> Broader analysis and buyer guides</td></tr>
+          <tr><td data-label="Direction">UI/UX and visualization</td><td data-label="Today"><span class="badge badge-done">Implemented</span> Search, detail, documents, calculator and plans</td><td data-label="Next"><span class="badge badge-plan">Planned</span> Clearer visual analysis views</td></tr>
+          <tr><td data-label="Direction">Map and regional analysis</td><td data-label="Today"><span class="badge badge-proto">Prototype</span> Map on synthetic data</td><td data-label="Next"><span class="badge badge-plan">Planned</span> Map-based discovery with real listings</td></tr>
+          <tr><td data-label="Direction">AI features</td><td data-label="Today"><span class="badge badge-done">Implemented</span> Rule-based document extraction</td><td data-label="Next"><span class="badge badge-plan">Planned</span> AI-assisted features, with rule-based checks as the final word</td></tr>
+          <tr><td data-label="Direction">Launch</td><td data-label="Today"><span class="badge badge-plan">Planned</span> In development</td><td data-label="Next"><span class="badge badge-plan">Planned</span> Public launch</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small muted" style="margin-top:28px">Before launch: data terms of use, location-data rules and a legal review of the analysis. Full list: <a href="docs/view/roadmap.html">Roadmap</a>.</p>
+  </div>
+</section>
+
+<!-- 9. Vision -->
+<section class="vision" id="vision">
+  <div class="wrap">
+    <p class="eyebrow">Long-term vision</p>
+    <h2>Beyond the platform.</h2>
+    <blockquote>Beyond building a real estate technology platform, dotcity. aims to explore an AI-native operating model in which a solo founder can scale product development, quality assurance, data operations, and customer support through specialized AI agents, while retaining human oversight and accountability.</blockquote>
+    <p class="not-feature"><span class="badge badge-vision">Vision</span> A long-term direction, not a current feature.</p>
+  </div>
+</section>
+
+<!-- Documents -->
+<section id="docs">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Documentation</p>
+      <h2>Read more.</h2>
+    </div>
+    <ul class="docs">
+      <li><a href="docs/view/readme.html"><span class="arrow" aria-hidden="true">→</span><strong>README</strong><span>Overview and public scope</span></a></li>
+      <li><a href="docs/view/architecture.html"><span class="arrow" aria-hidden="true">→</span><strong>Architecture</strong><span>System design and key terms</span></a></li>
+      <li><a href="docs/view/roadmap.html"><span class="arrow" aria-hidden="true">→</span><strong>Roadmap</strong><span>Implemented, prototype and planned</span></a></li>
+      <li><a href="docs/view/development-metrics.html"><span class="arrow" aria-hidden="true">→</span><strong>Development metrics</strong><span>Numbers and full test status</span></a></li>
+      <li><a href="docs/view/gallery.html"><span class="arrow" aria-hidden="true">→</span><strong>Screenshot gallery</strong><span>All seven screens, described</span></a></li>
+    </ul>
+    <p class="small muted" style="margin-top:32px">The core codebase and data remain private. dotcity. is an information and simulation tool, not legal, tax or investment advice.</p>
+  </div>
+</section>
+
+</main>
+
+<!-- 10. Footer -->
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="brand">dotcity.</p>
+    <p class="brand-line">Every dot makes the city.</p>
+    <p class="brand-line">A product by Softies Company.</p>
+    <p class="copyright">© 2026 Softies Company. All rights reserved.</p>
+  </div>
+</footer>
+
+<dialog class="lightbox" id="lightbox" aria-labelledby="lightbox-title">
+  <div class="lightbox-top"><p id="lightbox-title"></p><button class="lightbox-close" type="button" data-close>Close</button></div>
+  <img id="lightbox-img" src="data:," alt="">
+  <p class="lightbox-caption" id="lightbox-caption"></p>
+</dialog>
+<script src="assets/site.js"></script>
+</body>
+</html>
