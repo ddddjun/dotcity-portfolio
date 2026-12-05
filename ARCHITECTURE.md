@@ -42,11 +42,11 @@ The models and the rights engine are deterministic: the same input always gives 
 | Stage | Purpose |
 | --- | --- |
 | 1. Facts | Turn registry entries, tenants and claims into one consistent set of facts. Unclear or duplicate rows are flagged, not merged. |
-| 2. Judgment | Find the candidates for the base right that the sale extinguishes (말소기준권리) and assess tenant opposability (대항력) and priority. Conditional cases stay conditional. |
-| 3. Small-tenant priority | Apply the statutory small-tenant priority repayment (소액임차인 최우선변제) rules that were in force for the relevant date and region. |
-| Execution cost | Estimate the court's execution cost (집행비용) from the listing, or use a figure the user provides. |
-| 4. Distribution | Simulate the distribution (배당) of the sale proceeds at a given bid price. |
-| 5. Buyer burden | Split the result into what the buyer may take over (인수), what the sale clears (소멸) and what needs checking. |
+| 2. Judgment | Find the candidates for the base right that the sale extinguishes and assess tenant opposability and priority. Conditional cases stay conditional. |
+| 3. Small-tenant priority | Apply the statutory small-tenant priority repayment rules that were in force for the relevant date and region. |
+| Execution cost | Estimate the court's execution cost from the listing, or use a figure the user provides. |
+| 4. Distribution | Simulate the distribution of the sale proceeds at a given bid price. |
+| 5. Buyer burden | Split the result into what the buyer may take over, what the sale clears and what needs checking. |
 | 6-A. Calculator link | Use the burden in the bid calculator at each bid price, with the evidence and the open questions. |
 
 **Implementation status:** stages 1–2 are on the main working branch. Stages 3–5 and 6-A are committed on a development branch and not merged yet; browser-level integration testing of these stages is still in progress. The visual rights panel and the inputs for an expected extra burden and an execution-cost total are planned for stage 6-B.
@@ -97,27 +97,27 @@ The models and the rights engine are deterministic: the same input always gives 
 - **Independent cross-verification:** Codex re-checks each stage that Claude implemented, before it is approved and committed. This is a process for finding and reducing errors. It does not guarantee legal correctness.
 - **Known failures are reported.** The Python suite has known failures and skipped tests (see [docs/DEVELOPMENT_METRICS.md](docs/DEVELOPMENT_METRICS.md)).
 
-## 9. Key terms (Korean → English)
+## 9. Key terms
 
-The English terms are working translations for this portfolio. The Korean terms are the official ones.
+The terms below are the English working translations used in this portfolio.
 
-| Korean | English used here | Note |
-| --- | --- | --- |
-| 법원경매 | court auction | Compulsory sale run by a Korean district court |
-| 사건번호 | case number | e.g. "2099타경900001" (synthetic) |
-| 물건번호 | item number | One sale unit within a case |
-| 목록번호 | list number | One component (land, building, unit) within a sale unit |
-| 매각물건명세서 | sale-condition statement | Court document listing occupants and rights that survive the sale |
-| 현황조사서 | status survey report | Court officer's report on occupancy |
-| 감정평가서 | appraisal report | |
-| 등기사항증명서 | registry certificate | Real-property register extract |
-| 건축물대장 | building ledger | Building register |
-| 감정평가액 / 최저매각가격 | appraised value / minimum sale price | |
-| 유찰 | failed sale round | Lowers the minimum sale price for the next round |
-| 말소기준권리 | base right for extinguishment | Rights registered after it are generally extinguished by the sale |
-| 대항력 | opposability | A tenant's right to assert the lease against the buyer |
-| 소액임차인 최우선변제 | small-tenant priority repayment | Statutory priority for small deposits |
-| 배당 / 배당요구종기 | distribution / deadline for distribution claims | |
-| 인수 / 소멸 | takeover (by the buyer) / extinguishment | |
-| 집행비용 | execution cost | Court costs paid first from the proceeds |
-| 근저당권 / 가압류 / 경매개시결정 | collateral mortgage / provisional attachment / commencement of auction | |
+| Term | Note |
+| --- | --- |
+| court auction | Compulsory sale run by a Korean district court |
+| case number | The court's identifier for a case |
+| item number | One sale unit within a case |
+| list number | One component (land, building, unit) within a sale unit |
+| sale-condition statement | Court document listing occupants and rights that survive the sale |
+| status survey report | Court officer's report on occupancy |
+| appraisal report | |
+| registry certificate | Real-property register extract |
+| building ledger | Building register |
+| appraised value / minimum sale price | |
+| failed sale round | Lowers the minimum sale price for the next round |
+| base right for extinguishment | Rights registered after it are generally extinguished by the sale |
+| opposability | A tenant's right to assert the lease against the buyer |
+| small-tenant priority repayment | Statutory priority for small deposits |
+| distribution / deadline for distribution claims | |
+| takeover (by the buyer) / extinguishment | |
+| execution cost | Court costs paid first from the proceeds |
+| collateral mortgage / provisional attachment / commencement of auction | |

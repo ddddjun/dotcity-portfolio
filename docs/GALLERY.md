@@ -1,9 +1,9 @@
 # Screenshot gallery
 
-These screens come from an isolated demo build of the product that runs on **synthetic data only**. Every case number (`2099타경…`), address (`합성특별시 …`, "Synthetic City"), court name and amount is made up.
+These screens come from an isolated demo build of the product that runs on **synthetic data only**. Every case number, address, court name and amount is made up.
 
 - The product UI is in Korean. Each image has an English description below it.
-- The header shows "나도경매 / NADO AUCTION", the product's earlier development name. The dotcity. brand has not been applied to the product UI yet.
+- The header shows the product's earlier development name. The dotcity. brand has not been applied to the product UI yet.
 - Status labels: **Implemented** = runs in local development and is covered by tests. Nothing here is a deployed service.
 
 [← Back to README](../README.md)
@@ -26,7 +26,7 @@ Search court auction listings by region, property type and minimum sale price. E
 
 **Implemented · synthetic data**
 
-A structured summary of the court's sale-condition statement (매각물건명세서). It shows the rights that the statement says survive the sale, the occupant and tenant table (deposit, move-in date, claim for distribution) and a "needs checking" note when a tenant moved in before the earliest registered right. The screen states clearly what it does **not** decide: whether the buyer must take over a deposit is left open until it is confirmed.
+A structured summary of the court's sale-condition statement. It shows the rights that the statement says survive the sale, the occupant and tenant table (deposit, move-in date, claim for distribution) and a "needs checking" note when a tenant moved in before the earliest registered right. The screen states clearly what it does **not** decide: whether the buyer must take over a deposit is left open until it is confirmed.
 
 ---
 
@@ -36,7 +36,7 @@ A structured summary of the court's sale-condition statement (매각물건명세
 
 **Implemented · synthetic data**
 
-A summary of the registry certificate (등기사항증명서). Rights are split into those the sale is expected to clear and those that may stay with the buyer. Key facts — current owner (masked), exclusive area, land-right share and the auction-commencement entry — are linked to their entries. The certificate is attached to the listing only after an identity check against the court record.
+A summary of the registry certificate. Rights are split into those the sale is expected to clear and those that may stay with the buyer. Key facts — current owner (masked), exclusive area, land-right share and the auction-commencement entry — are linked to their entries. The certificate is attached to the listing only after an identity check against the court record.
 
 ---
 

@@ -20,7 +20,7 @@ dotcity. is a data-driven real estate auction platform that helps buyers and inv
 
 ## Product screens and demo
 
-The screens below come from an isolated demo build that runs on **synthetic data only**. Every case number (`2099타경…`), address (`합성특별시 …`) and court name in them is made up.
+The screens below come from an isolated demo build that runs on **synthetic data only**. Every case number, address and court name in them is made up.
 
 The screenshots were taken before the dotcity. brand was applied to the product UI (see the [gallery](docs/GALLERY.md)).
 
@@ -28,7 +28,7 @@ The screenshots were taken before the dotcity. brand was applied to the product 
 *Auction search — results follow the court's own sale units.*
 
 ![Registry certificate summary](screenshots/04-registry-summary.png)
-*Registry certificate (등기사항증명서) summary — rights the sale clears vs. rights that may stay with the buyer.*
+*Registry certificate summary — rights the sale clears vs. rights that may stay with the buyer.*
 
 ![Rights analysis in the calculator](screenshots/05-rights-burden-held.png)
 *Rights analysis in the bid calculator — when the facts are not enough, the amount is held instead of set to zero.*
@@ -41,15 +41,15 @@ More screens with English descriptions: **[Screenshot gallery](docs/GALLERY.md)*
 
 Korean court auctions can be a good way to buy property, but first-time buyers face three hard problems:
 
-1. **The documents are dense.** The key facts are spread across the court listing, the sale-condition statement (매각물건명세서), the registry certificate (등기사항증명서) and the building ledger (건축물대장). Each uses its own legal terms.
-2. **The hidden cost is the hard part.** Some rights and tenant deposits are not cleared by the sale, and the buyer may have to take them over (인수). A low winning bid can still be a bad deal.
+1. **The documents are dense.** The key facts are spread across the court listing, the sale-condition statement, the registry certificate and the building ledger. Each uses its own legal terms.
+2. **The hidden cost is the hard part.** Some rights and tenant deposits are not cleared by the sale, and the buyer may have to take them over. A low winning bid can still be a bad deal.
 3. **Market comparison is noisy.** Public transaction data exists, but matching it to the same building and unit size is easy to get wrong.
 
 dotcity. walks the user through **search → document review → rights and burden review → cost and profit simulation → bid preparation**, and shows where each number came from and what is still unknown.
 
 ### Product philosophy: with evidence, not guesses
 
-- **Official information first.** The court's own case number, item number (물건번호) and sale unit come before any internal label.
+- **Official information first.** The court's own case number, item number and sale unit come before any internal label.
 - **Unknown ≠ zero.** Not collected, partly collected, failed, unconfirmed and truly zero are kept as different states. Missing data is never shown as "0 KRW" or "no risk".
 - **Evidence with every number.** Results carry their source, reference date and limits. Our own estimates are labelled separately from official values.
 - **Independent verification before approval.** Each analysis stage is re-checked by a different tool than the one that built it before it is approved.
@@ -66,7 +66,7 @@ Status: ✅ implemented in local development · 🔶 prototype / partly implemen
 | ✅ | Listing detail | Case summary, component list, schedule and case history |
 | ✅ | Document summaries | Structured summaries of the sale-condition statement (incl. the occupant table) and the registry certificate, with found / blank / not provided states |
 | ✅ | PDF upload | Upload a registry certificate or building ledger PDF. It is attached only when it matches the listing, and an older document cannot replace a newer result. |
-| ✅ | Rights analysis (stages 1–5) | Normalizes registry and tenant facts, identifies the base right that the sale extinguishes (말소기준권리 candidates), checks tenant opposability (대항력) and small-tenant priority repayment (소액임차인 최우선변제), estimates execution costs (집행비용), simulates the distribution (배당) at a bid price and splits the result into what the buyer may take over, what is cleared and what needs checking |
+| ✅ | Rights analysis (stages 1–5) | Normalizes registry and tenant facts, identifies the base right that the sale extinguishes, checks tenant opposability and small-tenant priority repayment, estimates execution costs, simulates the distribution at a bid price and splits the result into what the buyer may take over, what is cleared and what needs checking |
 | ✅ | Calculator link (stage 6-A) | The calculator uses the rights-analysis result at each bid price. If the amount cannot be determined, profit is held instead of computed with zero. Items that need checking come with their evidence. |
 | ✅ | Bid calculator | Three scenarios (expected market price / target sale price / target profit) with acquisition tax, loan, interest, fees, holding costs and a simplified income tax, plus a recommended bid |
 | ✅ | Transaction comparison | Compare nearby public real-transaction records by exclusive-area band. Candidate matches are kept apart from confirmed ones. |
@@ -127,7 +127,7 @@ Status: ✅ implemented · 🔶 prototype · ⬜ planned. Full list and our long
 
 ## Documents and public scope
 
-- [ARCHITECTURE.md](ARCHITECTURE.md) — system shape, analysis pipeline at a high level, key terms (Korean / English)
+- [ARCHITECTURE.md](ARCHITECTURE.md) — system shape, analysis pipeline at a high level, key terms
 - [ROADMAP.md](ROADMAP.md) — implemented, prototype and planned items
 - [docs/DEVELOPMENT_METRICS.md](docs/DEVELOPMENT_METRICS.md) — numbers and test status
 - [docs/GALLERY.md](docs/GALLERY.md) — screenshots with English descriptions
